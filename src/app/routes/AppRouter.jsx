@@ -9,6 +9,7 @@ import { OwnersPage } from '../../pages/owners'
 import { VetsPage } from '../../pages/vets'
 import { ServicesPage } from '../../pages/services'
 import { MedicalRecordsPage } from '../../pages/medical-records'
+import { OwnerForm } from '../../features/owners/components'
 
 export const AppRouter = () => {
   return (
@@ -20,6 +21,7 @@ export const AppRouter = () => {
         <Route path="pets" element={<PetsPage />} />
         <Route path="pets/:id" element={<PetsPage />} />
         <Route path="owners" element={<OwnersPage />} />
+        <Route path="owners/new" element={<OwnerForm />} />
         <Route path="vets" element={<VetsPage />} />
         <Route path="services" element={<ServicesPage />} />
         <Route path="medical-records" element={<MedicalRecordsPage />} />
