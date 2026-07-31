@@ -1,0 +1,18 @@
+/*
+ * CSS Modules convention index
+ * =============================
+ *
+ * All component-scoped styles use `.module.css` co-located with the component.
+ * Naming convention: BEM with camelCase (e.g. `.appointmentCard`, `.appointmentCard__title`).
+ *
+ * Available design tokens are declared in tokens.css and should be referenced
+ * via `var(--token-name)` rather than hard-coded values.
+ *
+ * Color usage example:
+ *   .card { color: var(--color-text-primary); background-color: var(--color-surface); }
+ *
+ * Spacing example:
+ *   .card { padding: var(--space-4); margin-bottom: var(--space-3); }
+ *
+ * Common reusable classes (optional utility layer) are in utilities.css.
+ */

@@ -1,0 +1,7 @@
+@import './shared/styles/tokens.css';
+@import './shared/styles/utilities.css';
+@import './shared/styles/css-modules/index.css';
+
+#root {
+  min-height: 100vh;
+}

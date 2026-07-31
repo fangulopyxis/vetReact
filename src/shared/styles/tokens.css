@@ -1,0 +1,217 @@
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+:root {
+  /* ===== Color Palette ===== */
+
+  /* Primary brand colors */
+  --color-primary: 210 100% 50%;
+  --color-primary-hover: 210 100% 42%;
+  --color-primary-active: 210 100% 38%;
+  --color-primary-muted: 210 100% 92%;
+
+  /* Secondary - accent */
+  --color-secondary: 160 70% 35%;
+  --color-secondary-hover: 160 70% 30%;
+
+  /* Neutral grayscale */
+  --color-gray-50: 0 0% 98%;
+  --color-gray-100: 210 20% 97%;
+  --color-gray-200: 210 12% 93%;
+  --color-gray-300: 210 10% 81%;
+  --color-gray-400: 210 8% 65%;
+  --color-gray-500: 210 7% 50%;
+  --color-gray-600: 210 12% 40%;
+  --color-gray-700: 210 18% 30%;
+  --color-gray-800: 210 25% 20%;
+  --color-gray-900: 210 38% 12%;
+
+  /* Surface colors */
+  --color-surface: 0 0% 100%;
+  --color-surface-elevated: 0 0% 99.5%;
+  --color-surface-inset: 210 15% 96%;
+
+  /* Status colors */
+  --color-success: 150 60% 40%;
+  --color-success-bg: 150 60% 93%;
+  --color-success-border: 150 60% 80%;
+  --color-warning: 35 100% 50%;
+  --color-warning-bg: 35 100% 93%;
+  --color-warning-border: 35 100% 80%;
+  --color-error: 0 100% 50%;
+  --color-error-bg: 0 100% 93%;
+  --color-error-border: 0 100% 80%;
+  --color-info: 210 100% 55%;
+  --color-info-bg: 210 100% 93%;
+  --color-info-border: 210 100% 80%;
+
+  /* Semantic text/icon colors */
+  --color-text-primary: 210 35% 15%;
+  --color-text-secondary: 210 12% 45%;
+  --color-text-tertiary: 210 10% 60%;
+  --color-text-disabled: 210 10% 70%;
+  --color-text-inverse: 0 0% 100%;
+  --color-text-on-primary: 0 0% 100%;
+  --color-text-on-error: 0 0% 100%;
+
+  /* Border colors */
+  --color-border: 210 12% 88%;
+  --color-border-hover: 210 12% 78%;
+  --color-border-focus: 210 100% 50%;
+  --color-border-error: 0 100% 75%;
+  --color-border-success: 150 60% 65%;
+
+  /* ====== Spacing System ====== */
+  --space-0: 0rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+  --space-11: 2.75rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ====== Typography System ====== */
+  --font-family-base:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-family-mono:
+    'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  --font-size-xs: 0.625rem; /* 10px */
+  --font-size-sm: 0.8125rem; /* 13px */
+  --font-size-base: 0.9375rem; /* 15px */
+  --font-size-md: 1rem; /* 16px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-xl: 1.25rem; /* 20px */
+  --font-size-2xl: 1.5rem; /* 24px */
+  --font-size-3xl: 1.75rem; /* 28px */
+  --font-size-4xl: 2.25rem; /* 36px */
+  --font-size-5xl: 3rem; /* 48px */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-wide: 1.75;
+
+  --font-size-display: 2.5rem;
+  --font-weight-display: 700;
+  --line-height-display: 1.2;
+
+  /* ====== Elevation / Shadows ====== */
+  --shadow-xs:
+    0 1px 2px 0 rgb(210 12% 40% / 0.05), 0 1px 4px 0 rgb(210 12% 40% / 0.05);
+  --shadow-sm:
+    0 1px 3px 0 rgb(210 12% 40% / 0.08), 0 2px 8px 0 rgb(210 12% 40% / 0.05);
+  --shadow-md:
+    0 4px 12px 0 rgb(210 12% 40% / 0.08), 0 2px 16px 0 rgb(210 12% 40% / 0.06);
+  --shadow-lg:
+    0 8px 24px 0 rgb(210 12% 40% / 0.1), 0 4px 28px 0 rgb(210 12% 40% / 0.08);
+  --shadow-xl:
+    0 16px 40px 0 rgb(210 12% 40% / 0.12), 0 8px 32px 0 rgb(210 12% 40% / 0.1);
+
+  /* ====== Border Radius ====== */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+  --radius-none: 0rem;
+
+  /* ====== Layout / Breakpoints ====== */
+  --breakpoint-sm: 40rem; /* 640px */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 64rem; /* 1024px */
+  --breakpoint-xl: 80rem; /* 1280px */
+  --breakpoint-2xl: 96rem; /* 1536px */
+
+  /* Container widths */
+  --container-sm: 36rem; /* 576px */
+  --container-md: 42rem; /* 672px */
+  --container-lg: 64rem; /* 1024px */
+  --container-xl: 80rem; /* 1280px */
+
+  /* Component sizes */
+  --header-height: 4rem;
+  --sidebar-width: 16rem;
+  --sidebar-width-collapsed: 4rem;
+  --footer-height: 3rem;
+
+  /* ====== Transitions ====== */
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 250ms ease-in-out;
+  --transition-slow: 350ms ease-in-out;
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 639px) {
+  html {
+    font-size: 14px;
+  }
+}
