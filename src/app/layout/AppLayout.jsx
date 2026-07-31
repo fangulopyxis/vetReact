@@ -3,8 +3,8 @@ import Header from './Header'
 import Footer from './Footer'
 import styles from './AppLayout.module.css'
 
-export const AppLayout = ({ children }) => {
-   return (
+export const AppLayout = () => {
+  return (
     <div className={styles.layout}>
       <Header />
       <main className={styles.main}>

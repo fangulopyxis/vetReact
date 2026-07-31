@@ -1,6 +1,6 @@
 import styles from './PageSkeleton.module.css'
 
-export const PageSkeleton = ({ title, description, children }) => {  
+export const PageSkeleton = ({ title, description, children }) => {
   return (
     <section className={styles.page}>
       {title && (

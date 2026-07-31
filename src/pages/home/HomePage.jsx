@@ -5,9 +5,7 @@ export const HomePage = () => {
     <PageSkeleton
       title="Welcome to VetLab"
       description="Manage your veterinary practice with ease. This page is a placeholder."
-    >
-      
-    </PageSkeleton>
+    ></PageSkeleton>
   )
 }
 
