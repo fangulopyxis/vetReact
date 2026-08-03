@@ -1,8 +1,12 @@
-import { useState, useEffect, useCallback } from 'react'
-import { ThemeContext, resolveStoredTheme, STORAGE_KEY } from './theme-context'
+import { useState, useEffect, useCallback, useMemo } from 'react'
+import { ThemeContext, STORAGE_KEY } from './theme-context'
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState(resolveStoredTheme())
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') return 'light'
+    const stored = window.localStorage.getItem(STORAGE_KEY)
+    return stored === 'dark' || stored === 'light' ? stored : 'light'
+  })
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -20,8 +24,10 @@ export const ThemeProvider = ({ children }) => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
   }, [])
 
+  const value = useMemo(() => ({ theme, toggleTheme, setTheme }), [theme, toggleTheme, setTheme])
+
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   )

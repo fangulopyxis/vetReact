@@ -8,14 +8,14 @@ export const resolveStoredTheme = () => {
   return stored === 'dark' || stored === 'light' ? stored : 'light'
 }
 
-const initialState = {
-  theme: resolveStoredTheme(),
-  toggleTheme: () => {},
-  setTheme: () => {},
+export const ThemeContext = createContext(undefined)
+
+export const useTheme = () => {
+  const ctx = useContext(ThemeContext)
+  if (ctx === undefined) {
+    throw new Error('useTheme must be used within a <ThemeProvider>')
+  }
+  return ctx
 }
-
-export const ThemeContext = createContext(initialState)
-
-export const useTheme = () => useContext(ThemeContext)
 
 export { STORAGE_KEY }
