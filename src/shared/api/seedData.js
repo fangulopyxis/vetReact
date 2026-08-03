@@ -4,6 +4,7 @@ import { VetsApi } from '../../features/vets'
 import { ServicesApi } from '../../features/services'
 import { AppointmentsApi } from '../../features/appointments'
 import { MedicalRecordsApi } from '../../features/medical-records'
+import { AvailabilityApi } from '../../features/availability'
 import ApiClient from './client'
 
 export const seedAll = (custom = {}) => {
@@ -21,6 +22,9 @@ export const seedAll = (custom = {}) => {
   if (custom.medicalRecords)
     ApiClient.setMockStore({ medicalRecords: custom.medicalRecords })
   else MedicalRecordsApi.seed()
+  if (custom.availability)
+    ApiClient.setMockStore({ availability: custom.availability })
+  else AvailabilityApi.seed()
   return ApiClient.getMockStore()
 }
 

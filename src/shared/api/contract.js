@@ -92,6 +92,13 @@ export const ApiEndpoints = {
       path: '/api/medical-records?petcId=:petId',
     },
   },
+  availability: {
+    list: { method: HTTP_METHODS.GET, path: '/api/availability' },
+    get: { method: HTTP_METHODS.GET, path: '/api/availability/:id' },
+    byVet: { method: HTTP_METHODS.GET, path: '/api/availability' },
+    byDate: { method: HTTP_METHODS.GET, path: '/api/availability' },
+    byVetAndDate: { method: HTTP_METHODS.GET, path: '/api/availability' },
+  },
   health: { check: { method: HTTP_METHODS.GET, path: '/api/health' } },
 }
 

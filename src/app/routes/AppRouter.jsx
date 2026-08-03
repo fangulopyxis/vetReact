@@ -7,6 +7,7 @@ import { AppointmentsPage } from '../../pages/appointments'
 import { PetsPage } from '../../pages/pets'
 import { OwnersPage } from '../../pages/owners'
 import { VetsPage } from '../../pages/vets'
+import { VetDetailPage } from '../../pages/vets/VetDetailPage'
 import { ServicesPage } from '../../pages/services'
 import { MedicalRecordsPage } from '../../pages/medical-records'
 import { OwnerRegistrationPage } from '../../pages/owners'
@@ -23,6 +24,7 @@ export const AppRouter = () => {
         <Route path="owners" element={<OwnersPage />} />
         <Route path="owners/new" element={<OwnerRegistrationPage />} />
         <Route path="vets" element={<VetsPage />} />
+        <Route path="vets/:id" element={<VetDetailPage />} />
         <Route path="services" element={<ServicesPage />} />
         <Route path="medical-records" element={<MedicalRecordsPage />} />
       </Route>
