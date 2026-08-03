@@ -52,61 +52,61 @@
   /* ===== Color Palette ===== */
 
   /* Primary brand colors */
-  --color-primary: 210 100% 50%;
-  --color-primary-hover: 210 100% 42%;
-  --color-primary-active: 210 100% 38%;
-  --color-primary-muted: 210 100% 92%;
+  --color-primary: hsl(210 100% 50%);
+  --color-primary-hover: hsl(210 100% 42%);
+  --color-primary-active: hsl(210 100% 38%);
+  --color-primary-muted: hsl(210 100% 92%);
 
   /* Secondary - accent */
-  --color-secondary: 160 70% 35%;
-  --color-secondary-hover: 160 70% 30%;
+  --color-secondary: hsl(160 70% 35%);
+  --color-secondary-hover: hsl(160 70% 30%);
 
   /* Neutral grayscale */
-  --color-gray-50: 0 0% 98%;
-  --color-gray-100: 210 20% 97%;
-  --color-gray-200: 210 12% 93%;
-  --color-gray-300: 210 10% 81%;
-  --color-gray-400: 210 8% 65%;
-  --color-gray-500: 210 7% 50%;
-  --color-gray-600: 210 12% 40%;
-  --color-gray-700: 210 18% 30%;
-  --color-gray-800: 210 25% 20%;
-  --color-gray-900: 210 38% 12%;
+  --color-gray-50: hsl(0 0% 98%);
+  --color-gray-100: hsl(210 20% 97%);
+  --color-gray-200: hsl(210 12% 93%);
+  --color-gray-300: hsl(210 10% 81%);
+  --color-gray-400: hsl(210 8% 65%);
+  --color-gray-500: hsl(210 7% 50%);
+  --color-gray-600: hsl(210 12% 40%);
+  --color-gray-700: hsl(210 18% 30%);
+  --color-gray-800: hsl(210 25% 20%);
+  --color-gray-900: hsl(210 38% 12%);
 
   /* Surface colors */
-  --color-surface: 0 0% 100%;
-  --color-surface-elevated: 0 0% 99.5%;
-  --color-surface-inset: 210 15% 96%;
+  --color-surface: hsl(0 0% 100%);
+  --color-surface-elevated: hsl(0 0% 99.5%);
+  --color-surface-inset: hsl(210 15% 96%);
 
   /* Status colors */
-  --color-success: 150 60% 40%;
-  --color-success-bg: 150 60% 93%;
-  --color-success-border: 150 60% 80%;
-  --color-warning: 35 100% 50%;
-  --color-warning-bg: 35 100% 93%;
-  --color-warning-border: 35 100% 80%;
-  --color-error: 0 100% 50%;
-  --color-error-bg: 0 100% 93%;
-  --color-error-border: 0 100% 80%;
-  --color-info: 210 100% 55%;
-  --color-info-bg: 210 100% 93%;
-  --color-info-border: 210 100% 80%;
+  --color-success: hsl(150 60% 40%);
+  --color-success-bg: hsl(150 60% 93%);
+  --color-success-border: hsl(150 60% 80%);
+  --color-warning: hsl(35 100% 50%);
+  --color-warning-bg: hsl(35 100% 93%);
+  --color-warning-border: hsl(35 100% 80%);
+  --color-error: hsl(0 100% 50%);
+  --color-error-bg: hsl(0 100% 93%);
+  --color-error-border: hsl(0 100% 80%);
+  --color-info: hsl(210 100% 55%);
+  --color-info-bg: hsl(210 100% 93%);
+  --color-info-border: hsl(210 100% 80%);
 
   /* Semantic text/icon colors */
-  --color-text-primary: 210 35% 15%;
-  --color-text-secondary: 210 12% 45%;
-  --color-text-tertiary: 210 10% 60%;
-  --color-text-disabled: 210 10% 70%;
-  --color-text-inverse: 0 0% 100%;
-  --color-text-on-primary: 0 0% 100%;
-  --color-text-on-error: 0 0% 100%;
+  --color-text-primary: hsl(210 35% 15%);
+  --color-text-secondary: hsl(210 12% 45%);
+  --color-text-tertiary: hsl(210 10% 60%);
+  --color-text-disabled: hsl(210 10% 70%);
+  --color-text-inverse: hsl(0 0% 100%);
+  --color-text-on-primary: hsl(0 0% 100%);
+  --color-text-on-error: hsl(0 0% 100%);
 
   /* Border colors */
-  --color-border: 210 12% 88%;
-  --color-border-hover: 210 12% 78%;
-  --color-border-focus: 210 100% 50%;
-  --color-border-error: 0 100% 75%;
-  --color-border-success: 150 60% 65%;
+  --color-border: hsl(210 12% 88%);
+  --color-border-hover: hsl(210 12% 78%);
+  --color-border-focus: hsl(210 100% 50%);
+  --color-border-error: hsl(0 100% 75%);
+  --color-border-success: hsl(150 60% 65%);
 
   /* ====== Spacing System ====== */
   --space-0: 0rem;
@@ -202,6 +202,38 @@
   --transition-fast: 150ms ease-in-out;
   --transition-normal: 250ms ease-in-out;
   --transition-slow: 350ms ease-in-out;
+}
+
+/* ===== Dark Mode Overrides ===== */
+html.dark {
+  --color-surface: hsl(210 25% 12%);
+  --color-surface-elevated: hsl(210 22% 15%);
+  --color-surface-inset: hsl(210 28% 10%);
+
+  --color-text-primary: hsl(210 20% 92%);
+  --color-text-secondary: hsl(210 12% 65%);
+  --color-text-tertiary: hsl(210 10% 50%);
+  --color-text-disabled: hsl(210 10% 35%);
+
+  --color-border: hsl(210 12% 25%);
+  --color-border-hover: hsl(210 12% 35%);
+
+  --color-gray-50: hsl(210 25% 18%);
+  --color-gray-100: hsl(210 22% 16%);
+  --color-gray-200: hsl(210 18% 22%);
+  --color-gray-300: hsl(210 12% 30%);
+  --color-gray-400: hsl(210 8% 45%);
+  --color-gray-500: hsl(210 7% 55%);
+  --color-gray-600: hsl(210 12% 65%);
+  --color-gray-700: hsl(210 18% 75%);
+  --color-gray-800: hsl(210 25% 85%);
+  --color-gray-900: hsl(210 30% 93%);
+
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.2);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.25), 0 2px 8px 0 rgb(0 0 0 / 0.15);
+  --shadow-md: 0 4px 12px 0 rgb(0 0 0 / 0.3), 0 2px 16px 0 rgb(0 0 0 / 0.2);
+  --shadow-lg: 0 8px 24px 0 rgb(0 0 0 / 0.35), 0 4px 28px 0 rgb(0 0 0 / 0.25);
+  --shadow-xl: 0 16px 40px 0 rgb(0 0 0 / 0.4), 0 8px 32px 0 rgb(0 0 0 / 0.3);
 }
 
 @media (min-width: 640px) {
