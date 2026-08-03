@@ -1,3 +1,7 @@
+import useAppointmentsByDate from './useAppointmentsByDate'
+
+export { useAppointmentsByDate }
+
 export const useApi = (apiCall, options = {}) => {
   const { onSuccess, onError } = options
   void apiCall
@@ -8,4 +12,4 @@ export const useApi = (apiCall, options = {}) => {
 
 export const useAppointments = () => useApi(null)
 
-export default { useApi, useAppointments }
+export default { useApi, useAppointments, useAppointmentsByDate }

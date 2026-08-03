@@ -74,7 +74,7 @@ export const ApiEndpoints = {
     create: { method: HTTP_METHODS.POST, path: '/api/appointments' },
     update: { method: HTTP_METHODS.PUT, path: '/api/appointments/:id' },
     remove: { method: HTTP_METHODS.DELETE, path: '/api/appointments/:id' },
-    byDate: { method: HTTP_METHODS.GET, path: '/api/appointments?date=:date' },
+    byDate: { method: HTTP_METHODS.GET, path: '/api/appointments' },
     byPet: {
       method: HTTP_METHODS.GET,
       path: '/api/appointments?petcId=:petId',
