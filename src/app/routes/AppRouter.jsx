@@ -15,7 +15,7 @@ export const AppRouter = () => {
   return (
     <Routes>
       <Route element={<AppLayout />}>
-        <Route index element={<HomePage />} />
+        <Route index element={<HomePage />} />        
         <Route path="appointments" element={<AppointmentsPage />} />
         <Route path="appointments/:id" element={<AppointmentsPage />} />
         <Route path="pets" element={<PetsPage />} />
