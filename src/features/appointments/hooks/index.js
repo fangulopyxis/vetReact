@@ -1,6 +1,7 @@
 import useAppointmentsByDate from './useAppointmentsByDate'
 import useAppointments from './useAppointments'
+import useAllAppointments from './useAllAppointments'
 
-export { useAppointmentsByDate, useAppointments }
+export { useAppointmentsByDate, useAppointments, useAllAppointments }
 
-export default { useAppointmentsByDate, useAppointments }
+export default { useAppointmentsByDate, useAppointments, useAllAppointments }
