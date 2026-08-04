@@ -60,6 +60,26 @@
   cursor: not-allowed;
 }
 
+.scheduleLink {
+  display: inline-flex;
+  align-items: center;
+  height: fit-content;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-on-primary);
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.scheduleLink:hover {
+  background-color: var(--color-secondary-hover);
+}
+
 .error {
   color: var(--color-error);
   font-size: var(--font-size-sm);
