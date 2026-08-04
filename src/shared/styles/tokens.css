@@ -202,6 +202,12 @@
   --transition-fast: 150ms ease-in-out;
   --transition-normal: 250ms ease-in-out;
   --transition-slow: 350ms ease-in-out;
+
+  /* ====== Z-Index Scale ====== */
+  --z-sticky: 100;
+  --z-backdrop: 200;
+  --z-modal: 300;
+  --z-toast: 400;
 }
 
 /* ===== Dark Mode Overrides ===== */

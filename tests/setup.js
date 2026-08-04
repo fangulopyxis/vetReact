@@ -18,4 +18,17 @@ if (typeof globalThis.ResizeObserver === 'undefined') {
   }
 }
 
+// Portal target divs for Modal and Toast components
+const root = document.createElement('div')
+root.setAttribute('id', 'root')
+document.body.appendChild(root)
+
+const modalRoot = document.createElement('div')
+modalRoot.setAttribute('id', 'modal-root')
+document.body.appendChild(modalRoot)
+
+const toastRoot = document.createElement('div')
+toastRoot.setAttribute('id', 'toast-root')
+document.body.appendChild(toastRoot)
+
 import '@testing-library/jest-dom'
