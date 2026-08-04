@@ -1,11 +1,5 @@
-export const useApi = (apiCall, options = {}) => {
-  const { onSuccess, onError } = options
-  void apiCall
-  void onSuccess
-  void onError
-  return { data: null, loading: false, error: null }
-}
+import { usePets } from './usePets'
 
-export const usePets = () => useApi(null)
+export { usePets }
 
-export default { useApi, usePets }
+export default { usePets }

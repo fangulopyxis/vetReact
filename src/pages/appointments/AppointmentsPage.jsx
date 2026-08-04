@@ -1,5 +1,6 @@
 import { PageSkeleton } from '../../components/ui'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAppointmentsByDate } from '../../features/appointments/hooks'
 import { formatDateTime } from '../../shared/lib'
 import styles from './AppointmentsPage.module.css'
@@ -30,6 +31,9 @@ export const AppointmentsPage = () => {
               aria-label="Select appointment date"
             />
           </div>
+          <Link to="/scheduling" className={styles.scheduleLink}>
+            View Schedule Grid →
+          </Link>
           <button
             type="button"
             className={styles.refreshBtn}
