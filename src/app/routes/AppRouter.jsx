@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import AppLayout from '../layout/AppLayout'
 import { PublicOnly } from './RequireAuth'
+import { ErrorBoundary } from '../../components/ui'
 import { HomePage } from '../../pages/home'
 import { LoginPage } from '../../pages/auth'
 import { AppointmentsPage } from '../../pages/appointments'
@@ -17,13 +18,13 @@ export const AppRouter = () => {
   return (
     <Routes>
       <Route element={<AppLayout />}>
-        <Route index element={<HomePage />} />        
+        <Route index element={<HomePage />} />
         <Route path="appointments" element={<AppointmentsPage />} />
         <Route path="appointments/:id" element={<AppointmentsPage />} />
         <Route path="pets" element={<PetsPage />} />
         <Route path="pets/:id" element={<PetsPage />} />
-        <Route path="owners" element={<OwnersPage />} />
-        <Route path="owners/new" element={<OwnerRegistrationPage />} />
+        <Route path="owners" element={<ErrorBoundary><OwnersPage /></ErrorBoundary>} />
+        <Route path="owners/new" element={<ErrorBoundary><OwnerRegistrationPage /></ErrorBoundary>} />
         <Route path="vets" element={<VetsPage />} />
         <Route path="vets/:id" element={<VetDetailPage />} />
         <Route path="services" element={<ServicesPage />} />

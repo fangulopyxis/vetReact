@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { ErrorBoundary } from '../../../components/ui'
 import styles from './BookingPanel.module.css'
 
 export const BookingPanel = ({ isOpen, onClose, title, children }) => {
@@ -46,7 +47,9 @@ export const BookingPanel = ({ isOpen, onClose, title, children }) => {
             ×
           </button>
         </div>
-        <div className={styles.body}>{children}</div>
+        <div className={styles.body}>
+          <ErrorBoundary>{children}</ErrorBoundary>
+        </div>
       </div>
     </div>
   )

@@ -3,6 +3,7 @@ import { useOwners } from '../../features/owners/hooks'
 import { Button } from '../../components/ui'
 import { formatDate } from '../../shared/lib'
 import styles from './OwnersPage.module.css'
+import { useState } from 'react'
 
 const OwnerRow = ({ owner }) => (
   <tr className={styles.row}>
@@ -23,6 +24,9 @@ const OwnerRow = ({ owner }) => (
 
 export const OwnersPage = () => {
   const { owners, loading, error, refetch } = useOwners()
+
+  const [shouldThrow, setShouldThrow] = useState(false)
+  if (shouldThrow) throw new Error('Test error from OwnersPage')
 
   return (
     <section className={styles.page}>
@@ -81,8 +85,9 @@ export const OwnersPage = () => {
           disabled={loading}
         >
           Refresh
-        </button>
+        </button>        
       </p>
+      <button className={styles.refreshBtn} onClick={() => setShouldThrow(true)}>Error button</button>
     </section>
   )
 }
