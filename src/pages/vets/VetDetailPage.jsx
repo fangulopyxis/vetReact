@@ -2,7 +2,8 @@ import { PageSkeleton } from '../../components/ui'
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useVets } from '../../features/vets/hooks'
-import { useAvailability } from '../../features/availability/hooks'
+import { useAvailabilityOverview } from '../../features/availability/hooks'
+import { SchedulingGrid } from '../../features/scheduling/components'
 import styles from './VetDetailPage.module.css'
 
 const toISODate = (date) => new Date(date).toISOString().slice(0, 10)
@@ -13,7 +14,8 @@ export const VetDetailPage = () => {
   const [date, setDate] = useState(() => toISODate(new Date()))
 
   const vet = vets.find((v) => v.id === id)
-  const { data: slots, loading, error, refetch } = useAvailability(id, date)
+  const { timeSlots, gridData, metrics, loading, error, refetch } =
+    useAvailabilityOverview(vet || null, date)
 
   return (
     <PageSkeleton
@@ -34,7 +36,7 @@ export const VetDetailPage = () => {
         </p>
       ) : (
         <section className={styles.page} aria-busy={loading}>
-          <div className={styles.info}>
+          <div className={styles.info} data-testid="info">
             <div className={styles.field}>
               <span className={styles.label}>Email</span>
               <span className={styles.value}>{vet.email}</span>
@@ -89,27 +91,54 @@ export const VetDetailPage = () => {
                 Loading availability...
               </p>
             ) : (
-              <div className={styles.slotsGrid}>
-                {slots.length === 0 ? (
+              <>
+                {metrics.total > 0 && (
+                  <div className={styles.metrics}>
+                    <div className={styles.metric}>
+                      <span className={styles.metricValue}>
+                        {metrics.total}
+                      </span>
+                      <span className={styles.metricLabel}>Total Slots</span>
+                    </div>
+                    <div className={styles.metric}>
+                      <span
+                        className={`${styles.metricValue} ${styles.metricOccupied}`}
+                      >
+                        {metrics.occupied}
+                      </span>
+                      <span className={styles.metricLabel}>Occupied</span>
+                    </div>
+                    <div className={styles.metric}>
+                      <span
+                        className={`${styles.metricValue} ${styles.metricAvailable}`}
+                      >
+                        {metrics.available}
+                      </span>
+                      <span className={styles.metricLabel}>Available</span>
+                    </div>
+                    <div className={styles.metric}>
+                      <span
+                        className={`${styles.metricValue} ${styles.metricPercentage}`}
+                      >
+                        {metrics.percentage}%
+                      </span>
+                      <span className={styles.metricLabel}>Availability</span>
+                    </div>
+                  </div>
+                )}
+
+                {metrics.total > 0 && metrics.available === 0 ? (
                   <p className={styles.empty}>
-                    No availability slots for this date.
+                    No available slots for this date.
                   </p>
                 ) : (
-                  slots.map((slot) => (
-                    <div
-                      key={slot.id}
-                      className={`${styles.slot} ${slot.available ? styles.slotAvailable : styles.slotBooked}`}
-                    >
-                      <span className={styles.slotTime}>
-                        {slot.startTime} – {slot.endTime}
-                      </span>
-                      <span className={styles.slotStatus}>
-                        {slot.available ? 'Available' : 'Booked'}
-                      </span>
-                    </div>
-                  ))
+                  <SchedulingGrid
+                    vets={[vet]}
+                    timeSlots={timeSlots}
+                    gridData={gridData}
+                  />
                 )}
-              </div>
+              </>
             )}
           </div>
         </section>

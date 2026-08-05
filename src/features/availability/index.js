@@ -3,7 +3,8 @@ export {
   validateAvailability,
   isAvailability,
   availabilityFields,
+  computeAvailability,
 } from './model'
 export { default as AvailabilityApi } from './api'
 export { default as seedAvailability } from './api/seed'
-export { useAvailability } from './hooks'
+export { useAvailability, useAvailabilityOverview } from './hooks'

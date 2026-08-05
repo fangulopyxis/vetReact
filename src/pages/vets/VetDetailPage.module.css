@@ -121,50 +121,45 @@
   padding: var(--space-6);
 }
 
-.slotsGrid {
+.metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: var(--space-3);
 }
 
-.slot {
+.metric {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   padding: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background-color: var(--color-surface);
 }
 
-.slotAvailable {
-  border-color: var(--color-success-border);
-  background-color: var(--color-success-bg);
-}
-
-.slotBooked {
-  border-color: var(--color-gray-200);
-  background-color: var(--color-gray-50);
-  opacity: 0.7;
-}
-
-.slotTime {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+.metricValue {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
 }
 
-.slotStatus {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  text-transform: capitalize;
-}
-
-.slotAvailable .slotStatus {
+.metricAvailable {
   color: var(--color-success);
 }
 
-.slotBooked .slotStatus {
+.metricOccupied {
+  color: var(--color-error);
+}
+
+.metricPercentage {
+  color: var(--color-primary);
+}
+
+.metricLabel {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }

@@ -1,6 +1,7 @@
 import {
   generateTimeSlots,
   buildGridData,
+  computeGridMetrics,
   GRID_STATUS,
   TIME_SLOT_INTERVAL,
   getSlotId,
@@ -128,6 +129,68 @@ describe('scheduling model', () => {
   describe('getSlotId', () => {
     it('combines vetId and slotId', () => {
       expect(getSlotId('vet-1', 'slot-09:00')).toBe('vet-1::slot-09:00')
+    })
+  })
+
+  describe('computeGridMetrics', () => {
+    const makeColumn = (statuses) =>
+      statuses.map((status, i) => ({
+        status,
+        slot: {
+          id: `slot-${i}`,
+          startTime: `08:${String((i % 2) * 30).padStart(2, '0')}`,
+        },
+        appointment: null,
+      }))
+
+    it('returns all zeros for an empty column', () => {
+      expect(computeGridMetrics([])).toEqual({
+        total: 0,
+        occupied: 0,
+        available: 0,
+        percentage: 0,
+      })
+    })
+
+    it('computes metrics for all available cells', () => {
+      const column = makeColumn(Array(20).fill(GRID_STATUS.AVAILABLE))
+      expect(computeGridMetrics(column)).toEqual({
+        total: 20,
+        occupied: 0,
+        available: 20,
+        percentage: 100,
+      })
+    })
+
+    it('computes metrics with one booked cell', () => {
+      const statuses = Array(20).fill(GRID_STATUS.AVAILABLE)
+      statuses[2] = GRID_STATUS.BOOKED
+      const column = makeColumn(statuses)
+      expect(computeGridMetrics(column)).toEqual({
+        total: 20,
+        occupied: 1,
+        available: 19,
+        percentage: 95,
+      })
+    })
+
+    it('computes metrics for all booked cells', () => {
+      const column = makeColumn(Array(20).fill(GRID_STATUS.BOOKED))
+      expect(computeGridMetrics(column)).toEqual({
+        total: 20,
+        occupied: 20,
+        available: 0,
+        percentage: 0,
+      })
+    })
+
+    it('defaults to empty column when called without arguments', () => {
+      expect(computeGridMetrics()).toEqual({
+        total: 0,
+        occupied: 0,
+        available: 0,
+        percentage: 0,
+      })
     })
   })
 })

@@ -1,5 +1,6 @@
 import useAvailability from './useAvailability'
+import useAvailabilityOverview from './useAvailabilityOverview'
 
-export { useAvailability }
+export { useAvailability, useAvailabilityOverview }
 
-export default { useAvailability }
+export default { useAvailability, useAvailabilityOverview }
