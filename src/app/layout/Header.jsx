@@ -8,7 +8,7 @@ const navLinks = [
   { to: '/owners', label: 'Owners', icon: '👥' },
   { to: '/vets', label: 'Vets', icon: '🩺' },
   { to: '/services', label: 'Services', icon: '🔧' },
-  { to: '/medical-records', label: 'Medical Records', icon: '📋' },
+  { to: '/reports', label: 'Medical Records', icon: '📋' },
 ]
 
 export const Header = () => {
