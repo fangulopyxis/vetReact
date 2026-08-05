@@ -10,9 +10,7 @@ export const GridHeader = memo(({ vets }) => {
           <span className={styles.vetName}>
             Dr. {vet.firstName} {vet.lastName}
           </span>
-          <span className={styles.vetSpecialization}>
-            {vet.specialization}
-          </span>
+          <span className={styles.vetSpecialization}>{vet.specialization}</span>
         </div>
       ))}
     </div>

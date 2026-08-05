@@ -1,7 +1,12 @@
 import { createContext, useContext } from 'react'
 
 const initialState = {
-  staff: { id: 'user-1', name: 'Dr. Admin', role: 'admin', email: 'admin@vetlab.com' },
+  staff: {
+    id: 'user-1',
+    name: 'Dr. Admin',
+    role: 'admin',
+    email: 'admin@vetlab.com',
+  },
   isAuthenticated: true,
 }
 

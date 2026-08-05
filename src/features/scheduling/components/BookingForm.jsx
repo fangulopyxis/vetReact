@@ -1,11 +1,21 @@
 import { useState } from 'react'
 import { usePets } from '../../pets/hooks'
 import { useServices } from '../../services/hooks'
-import { createAppointment, validateAppointment } from '../../appointments/model'
+import {
+  createAppointment,
+  validateAppointment,
+} from '../../appointments/model'
 import AppointmentsApi from '../../appointments/api'
 import styles from './BookingForm.module.css'
 
-export const BookingForm = ({ vetId, vetName, slot, date, onSuccess, onCancel }) => {
+export const BookingForm = ({
+  vetId,
+  vetName,
+  slot,
+  date,
+  onSuccess,
+  onCancel,
+}) => {
   const { data: pets, loading: petsLoading } = usePets()
   const { data: services, loading: servicesLoading } = useServices()
 

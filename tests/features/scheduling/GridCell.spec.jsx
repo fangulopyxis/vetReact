@@ -89,7 +89,9 @@ describe('GridCell memo behavior', () => {
       />
     )
 
-    const { rerender } = render(<TestWrapper status={GRID_STATUS.AVAILABLE} appointment={null} />)
+    const { rerender } = render(
+      <TestWrapper status={GRID_STATUS.AVAILABLE} appointment={null} />,
+    )
     rerender(<TestWrapper status={GRID_STATUS.AVAILABLE} appointment={null} />)
 
     expect(screen.getByText('Available')).toBeInTheDocument()

@@ -48,8 +48,18 @@ describe('scheduling model', () => {
 
   describe('buildGridData', () => {
     const timeSlots = [
-      { id: 'slot-09:00', startTime: '09:00', endTime: '09:30', label: '09:00' },
-      { id: 'slot-09:30', startTime: '09:30', endTime: '10:00', label: '09:30' },
+      {
+        id: 'slot-09:00',
+        startTime: '09:00',
+        endTime: '09:30',
+        label: '09:00',
+      },
+      {
+        id: 'slot-09:30',
+        startTime: '09:30',
+        endTime: '10:00',
+        label: '09:30',
+      },
     ]
     const vets = [
       { id: 'vet-1', firstName: 'John', lastName: 'Doe' },
@@ -72,7 +82,12 @@ describe('scheduling model', () => {
 
     it('marks cells as BOOKED when appointment exists', () => {
       const appointments = [
-        { id: 'appt-1', vetId: 'vet-1', dateTime: '2026-08-05T09:00:00.000Z', durationMinutes: 30 },
+        {
+          id: 'appt-1',
+          vetId: 'vet-1',
+          dateTime: '2026-08-05T09:00:00.000Z',
+          durationMinutes: 30,
+        },
       ]
       const grid = buildGridData(timeSlots, appointments, vets)
       expect(grid[0][0].status).toBe(GRID_STATUS.BOOKED)
@@ -83,7 +98,12 @@ describe('scheduling model', () => {
 
     it('handles multi-slot appointments', () => {
       const appointments = [
-        { id: 'appt-1', vetId: 'vet-1', dateTime: '2026-08-05T09:00:00.000Z', durationMinutes: 60 },
+        {
+          id: 'appt-1',
+          vetId: 'vet-1',
+          dateTime: '2026-08-05T09:00:00.000Z',
+          durationMinutes: 60,
+        },
       ]
       const grid = buildGridData(timeSlots, appointments, vets)
       expect(grid[0][0].status).toBe(GRID_STATUS.BOOKED)

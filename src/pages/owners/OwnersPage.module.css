@@ -64,7 +64,7 @@
 }
 
 .link {
-  color: var(--color-text-on-primary);
+  color: var(--color-primary);
 }
 
 .tableWrapper {

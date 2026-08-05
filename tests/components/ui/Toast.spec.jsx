@@ -124,7 +124,11 @@ describe('Toast', () => {
       let toastApi = null
       render(
         <ToastProvider>
-          <ToastSpy onApi={(api) => { toastApi = api }} />
+          <ToastSpy
+            onApi={(api) => {
+              toastApi = api
+            }}
+          />
         </ToastProvider>,
       )
       expect(typeof toastApi.success).toBe('function')
@@ -157,7 +161,9 @@ describe('Toast', () => {
       fireEvent.click(screen.getByText('Error'))
       fireEvent.click(screen.getByText('Info'))
       const toastRoot = document.getElementById('toast-root')
-      expect(toastRoot.querySelectorAll('[role="status"], [role="alert"]').length).toBe(3)
+      expect(
+        toastRoot.querySelectorAll('[role="status"], [role="alert"]').length,
+      ).toBe(3)
     })
   })
 })

@@ -31,8 +31,7 @@ export const buildGridData = (timeSlots, appointments, vets) => {
   return vets.map((vet) => {
     return timeSlots.map((slot) => {
       const appointment = appointments.find(
-        (appt) =>
-          appt.vetId === vet.id && isSlotInRange(slot, appt),
+        (appt) => appt.vetId === vet.id && isSlotInRange(slot, appt),
       )
       if (appointment) {
         return { status: GRID_STATUS.BOOKED, appointment, slot }

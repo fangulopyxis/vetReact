@@ -7,7 +7,12 @@ export const useSchedulingGrid = (date, options = {}) => {
   const { startHour = 8, endHour = 18 } = options
 
   const { data: vets, loading: vetsLoading } = useVets()
-  const { appointments, loading: appointmentsLoading, error, refetch } = useAppointmentsByDate(date)
+  const {
+    appointments,
+    loading: appointmentsLoading,
+    error,
+    refetch,
+  } = useAppointmentsByDate(date)
 
   const timeSlots = useMemo(
     () => generateTimeSlots(startHour, endHour),

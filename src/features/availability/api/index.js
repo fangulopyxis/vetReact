@@ -21,7 +21,9 @@ const AvailabilityApi = {
     return ApiClient.get(resource.byVetAndDate, { query: { vetId, date } })
   },
   seed() {
-    ApiClient.setMockStore({ availability: JSON.parse(JSON.stringify(seedAvailability)) })
+    ApiClient.setMockStore({
+      availability: JSON.parse(JSON.stringify(seedAvailability)),
+    })
     return seedAvailability
   },
 }

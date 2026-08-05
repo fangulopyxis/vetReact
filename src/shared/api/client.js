@@ -10,7 +10,10 @@ import { HTTP_STATUS, HTTP_METHODS, MOCK_DELAY_MS } from '../config'
 let customFetch = null
 let mockDelay = MOCK_DELAY_MS
 
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+const delay = (ms) =>
+  ms === 0
+    ? Promise.resolve()
+    : new Promise((resolve) => setTimeout(resolve, ms))
 
 const resolvePath = (path, params = {}) => {
   let result = path

@@ -28,7 +28,11 @@ export const BookingPanel = ({ isOpen, onClose, title, children }) => {
   if (!isOpen) return null
 
   return (
-    <div className={styles.backdrop} onClick={onClose} data-testid="booking-backdrop">
+    <div
+      className={styles.backdrop}
+      onClick={onClose}
+      data-testid="booking-backdrop"
+    >
       <div
         className={styles.panel}
         ref={panelRef}

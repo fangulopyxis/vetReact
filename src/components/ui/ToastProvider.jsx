@@ -78,25 +78,27 @@ export const ToastProvider = ({ children, position = 'top-right' }) => {
     ...positionStyle,
   }
 
-  const toastList = toasts.length > 0 ? (
-    <div style={containerStyle} aria-label="Notifications">
-      {toasts.map((t) => (
-        <div key={t.id} style={{ pointerEvents: 'auto' }}>
-          <Toast
-            id={t.id}
-            message={t.message}
-            type={t.type}
-            duration={t.duration}
-            onDismiss={removeToast}
-          />
-        </div>
-      ))}
-    </div>
-  ) : null
+  const toastList =
+    toasts.length > 0 ? (
+      <div style={containerStyle} aria-label="Notifications">
+        {toasts.map((t) => (
+          <div key={t.id} style={{ pointerEvents: 'auto' }}>
+            <Toast
+              id={t.id}
+              message={t.message}
+              type={t.type}
+              duration={t.duration}
+              onDismiss={removeToast}
+            />
+          </div>
+        ))}
+      </div>
+    ) : null
 
-  const root = typeof document !== 'undefined'
-    ? document.getElementById('toast-root')
-    : null
+  const root =
+    typeof document !== 'undefined'
+      ? document.getElementById('toast-root')
+      : null
 
   return (
     <ToastContext.Provider value={toastApi}>
