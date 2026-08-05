@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom'
-import { useOwners } from '../../features/owners/hooks'
+import { useOwnerSearch } from '../../features/owners/hooks'
 import { Button } from '../../components/ui'
 import { formatDate } from '../../shared/lib'
 import styles from './OwnersPage.module.css'
-import { useState } from 'react'
 
 const OwnerRow = ({ owner }) => (
   <tr className={styles.row}>
@@ -22,11 +21,8 @@ const OwnerRow = ({ owner }) => (
   </tr>
 )
 
-export const OwnersPage = () => {
-  const { owners, loading, error, refetch } = useOwners()
-
-  const [shouldThrow, setShouldThrow] = useState(false)
-  if (shouldThrow) throw new Error('Test error from OwnersPage')
+export const OwnersPage = ({ count = 10000 } = {}) => {
+  const { query, results, total, isPending, handleSearch } = useOwnerSearch(count)
 
   return (
     <section className={styles.page}>
@@ -35,59 +31,65 @@ export const OwnersPage = () => {
           <h1 className={styles.title}>Owners</h1>
           <p className={styles.description}>Manage client owner information.</p>
         </div>
-        <Button as="span" variant="primary">
-          <Link to="/owners/new" className={styles.link}>
-            Add Owner
-          </Link>
-        </Button>
+        <div className={styles.headerActions}>
+          <div className={styles.searchWrapper}>
+            <input
+              type="search"
+              className={styles.searchInput}
+              placeholder="Search owners..."
+              value={query}
+              onChange={(e) => handleSearch(e.target.value)}
+              aria-label="Search owners"
+            />
+            {isPending && (
+              <span
+                className={styles.pending}
+                data-testid="pending"
+                role="status"
+              >
+                Searching…
+              </span>
+            )}
+          </div>
+          <span className={styles.resultsCount}>
+            Showing {results.length.toLocaleString()} of{' '}
+            {total.toLocaleString()} owners
+          </span>
+          <Button as="span" variant="primary">
+            <Link to="/owners/new" className={styles.link}>
+              Add Owner
+            </Link>
+          </Button>
+        </div>
       </div>
 
-      {error && (
-        <p className={styles.error}>
-          {error.message || 'Failed to load owners.'}
-        </p>
-      )}
-
-      {loading ? (
-        <p className={styles.loading}>Loading owners...</p>
-      ) : (
-        <div className={styles.tableWrapper}>
-          <table className={styles.table}>
-            <thead>
+      <div className={styles.tableWrapper}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th className={styles.th}>Name</th>
+              <th className={styles.th}>Email</th>
+              <th className={styles.th}>Phone</th>
+              <th className={styles.th}>City</th>
+              <th className={styles.th}>Created</th>
+              <th className={styles.th} />
+            </tr>
+          </thead>
+          <tbody>
+            {results.length === 0 ? (
               <tr>
-                <th className={styles.th}>Name</th>
-                <th className={styles.th}>Email</th>
-                <th className={styles.th}>Phone</th>
-                <th className={styles.th}>City</th>
-                <th className={styles.th}>Created</th>
-                <th className={styles.th} />
+                <td className={styles.empty} colSpan={6}>
+                  No owners found.
+                </td>
               </tr>
-            </thead>
-            <tbody>
-              {owners.length === 0 ? (
-                <tr>
-                  <td className={styles.empty} colSpan={6}>
-                    No owners found.
-                  </td>
-                </tr>
-              ) : (
-                owners.map((owner) => <OwnerRow key={owner.id} owner={owner} />)
-              )}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      <p>
-        <button
-          className={styles.refreshBtn}
-          onClick={refetch}
-          disabled={loading}
-        >
-          Refresh
-        </button>        
-      </p>
-      <button className={styles.refreshBtn} onClick={() => setShouldThrow(true)}>Error button</button>
+            ) : (
+              results.map((owner) => (
+                <OwnerRow key={owner.id} owner={owner} />
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
     </section>
   )
 }
