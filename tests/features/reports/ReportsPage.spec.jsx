@@ -44,9 +44,7 @@ describe('ReportsPage', () => {
       await waitFor(() => {
         expect(screen.queryByTestId('loading')).not.toBeInTheDocument()
       })
-      expect(
-        screen.getByText(/patient medical histories/i),
-      ).toBeInTheDocument()
+      expect(screen.getByText(/patient medical histories/i)).toBeInTheDocument()
     })
 
     it('shows loading text initially', () => {

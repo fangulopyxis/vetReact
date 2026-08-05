@@ -7,7 +7,7 @@ import { HomePage } from '../../pages/home'
 import { LoginPage } from '../../pages/auth'
 import { AppointmentsPage } from '../../pages/appointments'
 import { PetsPage } from '../../pages/pets'
-import { OwnersPage } from '../../pages/owners'
+import { OwnersPage, OwnerProfilePage } from '../../pages/owners'
 import { VetsPage } from '../../pages/vets'
 import { VetDetailPage } from '../../pages/vets/VetDetailPage'
 import { ServicesPage } from '../../pages/services'
@@ -34,6 +34,7 @@ export const AppRouter = () => {
             </ErrorBoundary>
           }
         />
+        <Route path="owners/:id" element={<OwnerProfilePage />} />
         <Route
           path="owners/new"
           element={

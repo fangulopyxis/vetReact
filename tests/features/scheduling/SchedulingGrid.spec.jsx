@@ -2,8 +2,18 @@ import { render, screen } from '@testing-library/react'
 import { SchedulingGrid } from '../../../src/features/scheduling/components/SchedulingGrid'
 
 const mockVets = [
-  { id: 'vet-1', firstName: 'John', lastName: 'Doe', specialization: 'general' },
-  { id: 'vet-2', firstName: 'Jane', lastName: 'Smith', specialization: 'surgery' },
+  {
+    id: 'vet-1',
+    firstName: 'John',
+    lastName: 'Doe',
+    specialization: 'general',
+  },
+  {
+    id: 'vet-2',
+    firstName: 'Jane',
+    lastName: 'Smith',
+    specialization: 'surgery',
+  },
 ]
 
 const mockTimeSlots = [
@@ -17,7 +27,11 @@ const mockGridData = [
     { status: 'available', slot: mockTimeSlots[1], appointment: null },
   ],
   [
-    { status: 'booked', slot: mockTimeSlots[0], appointment: { reason: 'Checkup' } },
+    {
+      status: 'booked',
+      slot: mockTimeSlots[0],
+      appointment: { reason: 'Checkup' },
+    },
     { status: 'available', slot: mockTimeSlots[1], appointment: null },
   ],
 ]

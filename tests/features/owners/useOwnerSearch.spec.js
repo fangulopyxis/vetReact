@@ -87,9 +87,7 @@ describe('useOwnerSearch', () => {
       expect(result.current.isPending).toBe(false)
     })
     expect(result.current.results.length).toBeGreaterThan(0)
-    const hasSarah = result.current.results.some(
-      (o) => o.firstName === 'Sarah',
-    )
+    const hasSarah = result.current.results.some((o) => o.firstName === 'Sarah')
     expect(hasSarah).toBe(true)
   })
 

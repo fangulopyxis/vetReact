@@ -8,7 +8,15 @@ const COLUMN_WIDTH = 150
 const ROW_HEIGHT = 48
 const TIME_COLUMN_WIDTH = 80
 
-const CellRenderer = ({ columnIndex, rowIndex, style, vets, timeSlots, gridData, onCellClick }) => {
+const CellRenderer = ({
+  columnIndex,
+  rowIndex,
+  style,
+  vets,
+  timeSlots,
+  gridData,
+  onCellClick,
+}) => {
   if (columnIndex === 0) {
     const slot = timeSlots[rowIndex]
     return (
@@ -35,44 +43,41 @@ const CellRenderer = ({ columnIndex, rowIndex, style, vets, timeSlots, gridData,
   )
 }
 
-export const SchedulingGrid = memo(({
-  vets,
-  timeSlots,
-  gridData,
-  onCellClick,
-}) => {
-  const cellProps = {
-    vets,
-    timeSlots,
-    gridData,
-    onCellClick,
-  }
+export const SchedulingGrid = memo(
+  ({ vets, timeSlots, gridData, onCellClick }) => {
+    const cellProps = {
+      vets,
+      timeSlots,
+      gridData,
+      onCellClick,
+    }
 
-  const columnCount = vets.length + 1
-  const rowCount = timeSlots.length
+    const columnCount = vets.length + 1
+    const rowCount = timeSlots.length
 
-  const columnWidth = useCallback((index) => {
-    return index === 0 ? TIME_COLUMN_WIDTH : COLUMN_WIDTH
-  }, [])
+    const columnWidth = useCallback((index) => {
+      return index === 0 ? TIME_COLUMN_WIDTH : COLUMN_WIDTH
+    }, [])
 
-  return (
-    <div className={styles.container}>
-      <GridHeader vets={vets} />
-      <div className={styles.gridWrapper}>
-        <Grid
-          cellComponent={CellRenderer}
-          cellProps={cellProps}
-          columnCount={columnCount}
-          columnWidth={columnWidth}
-          rowCount={rowCount}
-          rowHeight={ROW_HEIGHT}
-          className={styles.grid}
-          overscanCount={5}
-        />
+    return (
+      <div className={styles.container}>
+        <GridHeader vets={vets} />
+        <div className={styles.gridWrapper}>
+          <Grid
+            cellComponent={CellRenderer}
+            cellProps={cellProps}
+            columnCount={columnCount}
+            columnWidth={columnWidth}
+            rowCount={rowCount}
+            rowHeight={ROW_HEIGHT}
+            className={styles.grid}
+            overscanCount={5}
+          />
+        </div>
       </div>
-    </div>
-  )
-})
+    )
+  },
+)
 
 SchedulingGrid.displayName = 'SchedulingGrid'
 

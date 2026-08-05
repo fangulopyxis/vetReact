@@ -379,7 +379,11 @@ export const OwnerPetWizard = () => {
             >
               Cancel
             </Button>
-            <Button type="submit" variant="primary" disabled={state.isSubmitting}>
+            <Button
+              type="submit"
+              variant="primary"
+              disabled={state.isSubmitting}
+            >
               {state.isSubmitting ? 'Registering...' : 'Register Owner & Pet'}
             </Button>
           </div>

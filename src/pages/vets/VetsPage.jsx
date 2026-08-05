@@ -35,7 +35,8 @@ export const VetsPage = () => {
                 >
                   <div className={styles.cardHeader}>
                     <span className={styles.avatar}>
-                      {vet.firstName?.[0]}{vet.lastName?.[0]}
+                      {vet.firstName?.[0]}
+                      {vet.lastName?.[0]}
                     </span>
                     <div>
                       <h3 className={styles.name}>
@@ -49,7 +50,9 @@ export const VetsPage = () => {
                   <div className={styles.cardBody}>
                     <p className={styles.detail}>{vet.email}</p>
                     <p className={styles.detail}>{vet.phone}</p>
-                    <p className={styles.detail}>License: {vet.licenseNumber}</p>
+                    <p className={styles.detail}>
+                      License: {vet.licenseNumber}
+                    </p>
                   </div>
                 </Link>
               ))

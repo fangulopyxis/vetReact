@@ -14,15 +14,18 @@ const OwnerRow = ({ owner }) => (
     <td className={styles.cell}>{owner.address?.city || ''}</td>
     <td className={styles.cell}>{formatDate(owner.createdAt) || '—'}</td>
     <td className={styles.cell}>
-      <Button variant="outline" size="sm">
-        View
+      <Button as="span" variant="outline" size="sm">
+        <Link to={`/owners/${owner.id}`} className={styles.link}>
+          View
+        </Link>
       </Button>
     </td>
   </tr>
 )
 
 export const OwnersPage = ({ count = 10000 } = {}) => {
-  const { query, results, total, isPending, handleSearch } = useOwnerSearch(count)
+  const { query, results, total, isPending, handleSearch } =
+    useOwnerSearch(count)
 
   return (
     <section className={styles.page}>
@@ -83,9 +86,7 @@ export const OwnersPage = ({ count = 10000 } = {}) => {
                 </td>
               </tr>
             ) : (
-              results.map((owner) => (
-                <OwnerRow key={owner.id} owner={owner} />
-              ))
+              results.map((owner) => <OwnerRow key={owner.id} owner={owner} />)
             )}
           </tbody>
         </table>

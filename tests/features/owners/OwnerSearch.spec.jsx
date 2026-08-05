@@ -4,8 +4,7 @@ import { OwnersPage } from '../../../src/pages/owners/OwnersPage'
 
 const TEST_COUNT = 100
 
-const renderInRouter = (ui) =>
-  render(<MemoryRouter>{ui}</MemoryRouter>)
+const renderInRouter = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>)
 
 describe('OwnersPage (search integration)', () => {
   it('renders the search input', () => {
@@ -22,7 +21,11 @@ describe('OwnersPage (search integration)', () => {
   it('shows initial count of owners', () => {
     renderInRouter(<OwnersPage count={TEST_COUNT} />)
     expect(
-      screen.getByText(new RegExp(`Showing ${TEST_COUNT.toLocaleString()} of ${TEST_COUNT.toLocaleString()}`)),
+      screen.getByText(
+        new RegExp(
+          `Showing ${TEST_COUNT.toLocaleString()} of ${TEST_COUNT.toLocaleString()}`,
+        ),
+      ),
     ).toBeInTheDocument()
   })
 

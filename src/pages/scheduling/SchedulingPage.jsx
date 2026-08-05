@@ -15,13 +15,20 @@ export const SchedulingPage = () => {
   const { vets, timeSlots, gridData, loading, error, refetch } =
     useSchedulingGrid(date)
 
-  const handleCellClick = useCallback((vetId, slotId) => {
-    const vet = vets.find((v) => v.id === vetId)
-    const slot = timeSlots.find((s) => s.id === slotId)
-    if (vet && slot) {
-      setSelectedCell({ vetId, vetName: `${vet.firstName} ${vet.lastName}`, slot })
-    }
-  }, [vets, timeSlots])
+  const handleCellClick = useCallback(
+    (vetId, slotId) => {
+      const vet = vets.find((v) => v.id === vetId)
+      const slot = timeSlots.find((s) => s.id === slotId)
+      if (vet && slot) {
+        setSelectedCell({
+          vetId,
+          vetName: `${vet.firstName} ${vet.lastName}`,
+          slot,
+        })
+      }
+    },
+    [vets, timeSlots],
+  )
 
   const handleClosePanel = useCallback(() => {
     setSelectedCell(null)

@@ -67,7 +67,9 @@ describe('ErrorBoundary', () => {
           <ThrowNoMessage />
         </ErrorBoundary>,
       )
-      expect(screen.getByText('An unexpected error occurred.')).toBeInTheDocument()
+      expect(
+        screen.getByText('An unexpected error occurred.'),
+      ).toBeInTheDocument()
     })
   })
 

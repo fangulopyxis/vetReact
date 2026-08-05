@@ -18,7 +18,13 @@ const ICONS = {
  * @param {number} [props.duration=5000] - Auto-dismiss ms (0 = manual only)
  * @param {(id: string) => void} props.onDismiss - Called when dismissed
  */
-export const Toast = ({ id, message, type = 'info', duration = 5000, onDismiss }) => {
+export const Toast = ({
+  id,
+  message,
+  type = 'info',
+  duration = 5000,
+  onDismiss,
+}) => {
   const [isExiting, setIsExiting] = useState(false)
 
   useEffect(() => {

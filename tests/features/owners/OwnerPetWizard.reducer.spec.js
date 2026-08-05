@@ -56,7 +56,7 @@ describe('wizardReducer', () => {
       expect(next.errors.firstName).toBeUndefined()
     })
 
-    it('does not clear other fields\' errors', () => {
+    it("does not clear other fields' errors", () => {
       const state = makeState({ errors: { email: 'invalid' } })
       const next = wizardReducer(state, {
         type: 'UPDATE_OWNER_FIELD',
@@ -184,8 +184,22 @@ describe('wizardReducer', () => {
     it('returns to initial state', () => {
       const state = makeState({
         step: 'pet',
-        owner: { firstName: 'Jane', lastName: '', email: '', phone: '', address: {} },
-        pet: { name: 'Rex', species: 'dog', breed: '', gender: 'unknown', dateOfBirth: '', color: '', weight: 0 },
+        owner: {
+          firstName: 'Jane',
+          lastName: '',
+          email: '',
+          phone: '',
+          address: {},
+        },
+        pet: {
+          name: 'Rex',
+          species: 'dog',
+          breed: '',
+          gender: 'unknown',
+          dateOfBirth: '',
+          color: '',
+          weight: 0,
+        },
         errors: { name: 'err' },
         isSubmitting: true,
         submitError: 'fail',

@@ -85,7 +85,9 @@ const SortableHeader = ({ column, sort, onSort }) => {
     <th
       className={`${styles.th} ${styles.sortableTh}`}
       onClick={() => onSort(column.key)}
-      aria-sort={isActive ? (direction === 'asc' ? 'ascending' : 'descending') : 'none'}
+      aria-sort={
+        isActive ? (direction === 'asc' ? 'ascending' : 'descending') : 'none'
+      }
     >
       {column.label}
       <span
@@ -125,7 +127,8 @@ export const AppointmentList = ({
   const handleSort = useCallback((field) => {
     setSort((prev) => ({
       field,
-      direction: prev.field === field && prev.direction === 'asc' ? 'desc' : 'asc',
+      direction:
+        prev.field === field && prev.direction === 'asc' ? 'desc' : 'asc',
     }))
   }, [])
 
@@ -134,7 +137,10 @@ export const AppointmentList = ({
     [appointments, status, search],
   )
 
-  const sorted = useMemo(() => sortAppointments(filtered, sort), [filtered, sort])
+  const sorted = useMemo(
+    () => sortAppointments(filtered, sort),
+    [filtered, sort],
+  )
 
   if (loading) {
     return <p className={styles.count}>Loading appointments...</p>

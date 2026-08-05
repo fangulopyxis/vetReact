@@ -96,7 +96,9 @@ describe('AppointmentList', () => {
         target: { value: 'nonexistent' },
       })
       expect(screen.getByText('0 appointments (filtered)')).toBeInTheDocument()
-      expect(screen.getByText('No appointments match your filters.')).toBeInTheDocument()
+      expect(
+        screen.getByText('No appointments match your filters.'),
+      ).toBeInTheDocument()
     })
   })
 
@@ -200,9 +202,7 @@ describe('AppointmentList', () => {
     })
 
     it('shows error state', () => {
-      render(
-        <AppointmentList error={{ message: 'Failed to load data' }} />,
-      )
+      render(<AppointmentList error={{ message: 'Failed to load data' }} />)
       expect(screen.getByText('Failed to load data')).toBeInTheDocument()
       expect(screen.getByRole('alert')).toBeInTheDocument()
     })

@@ -51,7 +51,8 @@ describe('useSchedulingGrid', () => {
 
   it('returns error state on API failure', async () => {
     const originalGet = ApiClient.get
-    ApiClient.get = () => Promise.resolve({ ok: false, error: { message: 'Server error' } })
+    ApiClient.get = () =>
+      Promise.resolve({ ok: false, error: { message: 'Server error' } })
 
     const { result } = renderHook(() => useSchedulingGrid('2026-08-05'))
     await waitFor(() => {
