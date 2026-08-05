@@ -41,7 +41,7 @@ export const buildGridData = (timeSlots, appointments, vets) => {
   })
 }
 
-const isSlotInRange = (slot, appointment) => {
+export const isSlotInRange = (slot, appointment) => {
   if (!appointment?.dateTime) return false
   const timeMatch = appointment.dateTime.match(/T(\d{2}):(\d{2})/)
   if (!timeMatch) return false
@@ -52,6 +52,16 @@ const isSlotInRange = (slot, appointment) => {
   const endMinutes = apptHour * 60 + apptMin + duration
   const apptEnd = `${pad(Math.floor(endMinutes / 60))}:${pad(endMinutes % 60)}`
   return slot.startTime >= apptStart && slot.startTime < apptEnd
+}
+
+export const computeGridMetrics = (column = []) => {
+  const total = column.length
+  const occupied = column.filter(
+    (cell) => cell.status === GRID_STATUS.BOOKED,
+  ).length
+  const available = total - occupied
+  const percentage = total === 0 ? 0 : Math.round((available / total) * 100)
+  return { total, occupied, available, percentage }
 }
 
 export const getSlotId = (vetId, slotId) => `${vetId}::${slotId}`

@@ -1,5 +1,6 @@
 import { createValidator } from '../../../shared/lib/validators'
 import { generateId } from '../../../shared/lib'
+import { isSlotInRange } from '../../scheduling/model'
 
 /**
  * @typedef {object} AvailabilitySlot
@@ -89,9 +90,45 @@ export const availabilityFields = [
   'available',
 ]
 
+/**
+ * Computes availability summary for a veterinarian on a given date.
+ * Occupied = slot pre-blocked (available===false) OR overlapped by an active appointment.
+ * Cancelled appointments do not block slots.
+ *
+ * @param {{ vetId: string, slots: Array<AvailabilitySlot>, appointments: Array<import('../../appointments/model').Appointment> }} params
+ * @returns {{ total: number, occupied: number, available: number, percentage: number, slots: Array<AvailabilitySlot & { available: boolean }> }}
+ */
+export const computeAvailability = ({ vetId, slots, appointments = [] }) => {
+  if (!slots.length) {
+    return { total: 0, occupied: 0, available: 0, percentage: 0, slots: [] }
+  }
+
+  const activeAppointments = appointments.filter(
+    (appt) => appt.vetId === vetId && appt.status !== 'cancelled',
+  )
+
+  const derived = slots.map((slot) => {
+    if (slot.available === false) {
+      return { ...slot, available: false }
+    }
+    const isBooked = activeAppointments.some((appt) =>
+      isSlotInRange(slot, appt),
+    )
+    return { ...slot, available: !isBooked }
+  })
+
+  const occupied = derived.filter((s) => !s.available).length
+  const total = derived.length
+  const available = total - occupied
+  const percentage = total === 0 ? 0 : Math.round((available / total) * 100)
+
+  return { total, occupied, available, percentage, slots: derived }
+}
+
 export default {
   createAvailability,
   validateAvailability,
   isAvailability,
   availabilityFields,
+  computeAvailability,
 }
